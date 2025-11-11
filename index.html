@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KhangDev | Developer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
+</head>
+<body>
+    <div class="preloader">
+        <div class="preloader-orbit">
+            <div class="preloader-core"></div>
+            <div class="preloader-ring ring-1"></div>
+            <div class="preloader-ring ring-2"></div>
+            <div class="preloader-ring ring-3"></div>
+        </div>
+    </div>
+    <div id="particles-js"></div>
+    <div id="falling-flowers-container"></div>
+    <div class="container">
+        <div class="left-panel">
+            <div class="header">
+                <span>KhangDev | DEVELOPER</span>
+            </div>
+            <div class="image-container" data-tilt>
+                <img src="avatar-dep-cho-nam-2.jpg" alt="KhangDev">
+            </div>
+            <div class="vn-clock">
+                <div class="vn-flag">
+                    <span class="star">★</span>
+                </div>
+                <div class="vn-clock-info">
+                    <span class="vn-label">Giờ Việt Nam</span>
+                    <span id="vn-time" class="vn-time">--:--:--</span>
+                </div>
+            </div>
+            <div class="footer-left">
+                <span>Chính sách Quyền riêng tư</span>
+            </div>
+        </div>
+        <div class="right-panel">
+            <div class="header-right">
+                <span id="nav-label">TRANG CHỦ</span>
+            </div>
+            <div class="main-content">
+                <h1>
+                    <span id="greeting-text">Xin chào,</span><br>
+                    <span id="iam-text">mình là</span> <span id="typed-name"></span>
+                </h1>
+                <p id="typed-description"></p>
+                <div class="buttons">
+                    <button id="duAnBtn">DỰ ÁN</button>
+                    <button id="githubBtn">GITHUB</button>
+                    <button id="blogBtn">BLOG</button>
+                    <button id="lienHeBtn">LIÊN HỆ</button>
+                    <button id="langToggle" class="lang-toggle">EN</button>
+                </div>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/khang.khang.854280/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.tiktok.com/@khangprokiller" target="_blank"><i class="fab fa-tiktok"></i></a>
+                    <button id="musicToggle" class="music-toggle">Tắt nhạc</button>
+                </div>
+            </div>
+            <div class="footer-right">
+                <span>© 2025 bản quyền của KhangDev.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trình phát nhạc nền (tự động phát khi có tương tác) -->
+    <audio id="bg-music" src="Nắng Dưới Chân Mây (Thazh x Đông Remix) - Nguyễn Hữu Kha ♫ Trả Lại Em Những Nỗi Buồn Remix TikTok.mp3" loop></audio>
+
+    <script>
+        // Ngôn ngữ: VN / EN
+        let currentLang = 'vi';
+
+        // Typed text (khởi tạo mặc định tiếng Việt)
+        let typedName = new Typed('#typed-name', {
+            strings: ['KhangDev.'],
+            typeSpeed: 100,
+            backSpeed: 50,
+            loop: false,
+            showCursor: false
+        });
+
+        let typedDescription = new Typed('#typed-description', {
+            strings: ['Một nhà phát triển đam mê với HTML, CSS, và JavaScript.^1000 Luôn sẵn sàng cho những dự án sáng tạo.'],
+            typeSpeed: 50,
+            startDelay: 2000,
+            loop: false,
+            showCursor: false
+        });
+
+        function setLanguage(lang) {
+            const navLabel = document.getElementById('nav-label');
+            const greeting = document.getElementById('greeting-text');
+            const iam = document.getElementById('iam-text');
+            const duAnBtn = document.getElementById('duAnBtn');
+            const githubBtn = document.getElementById('githubBtn');
+            const blogBtn = document.getElementById('blogBtn');
+            const lienHeBtn = document.getElementById('lienHeBtn');
+            const langToggle = document.getElementById('langToggle');
+
+            currentLang = lang;
+
+            // Destroy previous Typed instances safely
+            if (typedName) {
+                typedName.destroy();
+            }
+            if (typedDescription) {
+                typedDescription.destroy();
+            }
+
+            if (lang === 'en') {
+                document.documentElement.lang = 'en';
+                navLabel.textContent = 'HOME';
+                greeting.textContent = 'Hello,';
+                iam.textContent = "I'm";
+                duAnBtn.textContent = 'PROJECTS';
+                githubBtn.textContent = 'GITHUB';
+                blogBtn.textContent = 'BLOG';
+                lienHeBtn.textContent = 'CONTACT';
+                if (langToggle) langToggle.textContent = 'VI';
+
+                typedName = new Typed('#typed-name', {
+                    strings: ['KhangDev.'],
+                    typeSpeed: 100,
+                    backSpeed: 50,
+                    loop: false,
+                    showCursor: false
+                });
+
+                typedDescription = new Typed('#typed-description', {
+                    strings: [
+                        'A passionate developer from Vietnam.^1000',
+                        'Loves crafting modern UIs, smooth UX, and clean JavaScript.',
+                        'Always learning, always building new creative projects.'
+                    ],
+                    typeSpeed: 40,
+                    backSpeed: 20,
+                    startDelay: 800,
+                    loop: false,
+                    showCursor: false
+                });
+            } else {
+                document.documentElement.lang = 'vi';
+                navLabel.textContent = 'TRANG CHỦ';
+                greeting.textContent = 'Xin chào,';
+                iam.textContent = 'mình là';
+                duAnBtn.textContent = 'DỰ ÁN';
+                githubBtn.textContent = 'GITHUB';
+                blogBtn.textContent = 'BLOG';
+                lienHeBtn.textContent = 'LIÊN HỆ';
+                if (langToggle) langToggle.textContent = 'EN';
+
+                typedName = new Typed('#typed-name', {
+                    strings: ['KhangDev.'],
+                    typeSpeed: 100,
+                    backSpeed: 50,
+                    loop: false,
+                    showCursor: false
+                });
+
+                typedDescription = new Typed('#typed-description', {
+                    strings: ['Một nhà phát triển đam mê với HTML, CSS, và JavaScript.^1000 Luôn sẵn sàng cho những dự án sáng tạo.'],
+                    typeSpeed: 50,
+                    startDelay: 800,
+                    loop: false,
+                    showCursor: false
+                });
+            }
+        }
+
+        // Nút chuyển ngôn ngữ
+        document.addEventListener('DOMContentLoaded', () => {
+            const langToggle = document.getElementById('langToggle');
+            if (langToggle) {
+                langToggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    setLanguage(currentLang === 'vi' ? 'en' : 'vi');
+                });
+            }
+        });
+
+        // Particles background
+        particlesJS.load('particles-js', 'particles.json', function() {
+            console.log('callback - particles.js config loaded');
+        });
+
+        // Preloader
+        window.addEventListener('load', () => {
+            const preloader = document.querySelector('.preloader');
+            setTimeout(() => {
+                preloader.classList.add('preloader-hidden');
+            }, 800);
+        });
+
+        // Tự động phát nhạc nền sau tương tác đầu tiên + nút bật/tắt
+        (function initBgMusic() {
+            const audio = document.getElementById('bg-music');
+            const toggleBtn = document.getElementById('musicToggle');
+            if (!audio || !toggleBtn) return;
+
+            let started = false;
+            let isPlaying = false;
+
+            function updateLabel() {
+                toggleBtn.textContent = isPlaying ? 'Tắt nhạc' : 'Mở nhạc';
+            }
+
+            function playMusic() {
+                if (!audio) return;
+                audio.volume = 0.35;
+                const playPromise = audio.play();
+                if (playPromise && playPromise.catch) {
+                    playPromise.catch(() => {
+                        // Nếu bị chặn, không đổi trạng thái, chờ tương tác khác
+                    });
+                } else {
+                    isPlaying = true;
+                    updateLabel();
+                }
+            }
+
+            // Khi audio thực sự bắt đầu play
+            audio.addEventListener('play', () => {
+                isPlaying = true;
+                started = true;
+                updateLabel();
+            });
+
+            // Khi audio pause
+            audio.addEventListener('pause', () => {
+                isPlaying = false;
+                updateLabel();
+            });
+
+            // Nút toggle nhạc
+            toggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (!started || audio.paused) {
+                    playMusic();
+                } else {
+                    audio.pause();
+                }
+            });
+
+            // Tự động cố gắng phát sau tương tác đầu tiên (nếu user chưa bấm nút)
+            const startOnFirstInteraction = () => {
+                if (!started && audio.paused) {
+                    playMusic();
+                }
+                ['click', 'touchstart', 'keydown'].forEach(evt => {
+                    document.removeEventListener(evt, startOnFirstInteraction, listenerOpts);
+                });
+            };
+
+            const listenerOpts = { once: true, passive: true };
+            ['click', 'touchstart', 'keydown'].forEach(evt => {
+                document.addEventListener(evt, startOnFirstInteraction, listenerOpts);
+            });
+
+            // Label ban đầu
+            updateLabel();
+        })();
+
+        // Điều hướng/nội dung cho các nút
+        document.getElementById('blogBtn').addEventListener('click', function () {
+            alert(
+                'Lê Đoàn Minh Khang (biệt danh: KhangDevx)\n' +
+                '- Một sinh viên đam mê lập trình Frontend và Backend.\n' +
+                '- Yêu thích xây dựng giao diện đẹp, tối ưu trải nghiệm người dùng.\n' +
+                '- Luôn học hỏi các công nghệ mới, cải thiện kỹ năng mỗi ngày.\n' +
+                '- Sẵn sàng hợp tác trong các dự án web, ứng dụng và sản phẩm sáng tạo.'
+            );
+        });
+
+        document.getElementById('duAnBtn').addEventListener('click', function () {
+            alert('Khu vực DỰ ÁN đang được phát triển. Hãy theo dõi để xem những sản phẩm sắp tới của KhangDev.');
+        });
+
+        document.getElementById('githubBtn').addEventListener('click', function () {
+            window.open('https://github.com', '_blank');
+        });
+
+        document.getElementById('lienHeBtn').addEventListener('click', function () {
+            alert('Liên hệ KhangDev qua Facebook hoặc TikTok ở bên dưới để trao đổi chi tiết.');
+        });
+
+        // Đồng hồ giờ Việt Nam (UTC+7)
+        (function vnClock() {
+            const el = document.getElementById('vn-time');
+            if (!el) return;
+
+            function pad(n) { return n < 10 ? '0' + n : n; }
+
+            function update() {
+                const now = new Date();
+                // Lấy giờ Việt Nam chuẩn dựa trên offset UTC+7
+                const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+                const vn = new Date(utc + 7 * 60 * 60000);
+
+                const h = pad(vn.getHours());
+                const m = pad(vn.getMinutes());
+                const s = pad(vn.getSeconds());
+
+                el.textContent = `${h}:${m}:${s}`;
+            }
+
+            update();
+            setInterval(update, 1000);
+        })();
+
+        // Chặn mở DevTools và các phím tắt nhạy cảm
+        document.addEventListener('keydown', function (e) {
+            const key = e.key.toLowerCase();
+            const ctrl = e.ctrlKey || e.metaKey;
+            const shift = e.shiftKey;
+
+            // F12
+            if (e.keyCode === 123) {
+                e.preventDefault();
+                e.stopPropagation();
+                return false;
+            }
+
+            // Ctrl+Shift+I / Ctrl+Shift+J / Ctrl+Shift+C
+            if (ctrl && shift && (key === 'i' || key === 'j' || key === 'c')) {
+                e.preventDefault();
+                e.stopPropagation();
+                return false;
+            }
+
+            // Ctrl+U (xem source)
+            if (ctrl && key === 'u') {
+                e.preventDefault();
+                e.stopPropagation();
+                return false;
+            }
+
+            // Ctrl+S, Ctrl+P (save / print)
+            if (ctrl && (key === 's' || key === 'p')) {
+                e.preventDefault();
+                e.stopPropagation();
+                return false;
+            }
+        }, true);
+
+        // Chặn mở menu chuột phải
+        document.addEventListener('contextmenu', function (e) {
+            e.preventDefault();
+        }, true);
+
+        // Nỗ lực phát hiện DevTools (không đảm bảo 100%)
+        (function devtoolsGuard() {
+            const threshold = 160;
+            setInterval(function () {
+                const widthDiff = window.outerWidth - window.innerWidth;
+                const heightDiff = window.outerHeight - window.innerHeight;
+                if (widthDiff > threshold || heightDiff > threshold) {
+                    // Tùy chọn: chuyển hướng hoặc làm rỗng nội dung
+                    document.body.innerHTML = '';
+                }
+            }, 1000);
+        })();
+
+        // Hiệu ứng hoa rơi
+        (function createFallingFlowers() {
+            const container = document.getElementById('falling-flowers-container');
+            if (!container) return;
+
+            const flowerEmoji = ['🌸', '🌺', '🌷', '💮'];
+
+            function spawnFlower() {
+                const el = document.createElement('div');
+                el.className = 'falling-flower';
+                el.textContent = flowerEmoji[Math.floor(Math.random() * flowerEmoji.length)];
+
+                const size = Math.random() * 14 + 10; // 10px - 24px
+                const duration = Math.random() * 5 + 6; // 6s - 11s
+                const startX = Math.random() * 100; // 0vw - 100vw
+
+                el.style.position = 'fixed';
+                el.style.top = '-40px';
+                el.style.left = startX + 'vw';
+                el.style.zIndex = '0';
+                el.style.fontSize = size + 'px';
+                el.style.opacity = (Math.random() * 0.4 + 0.4).toFixed(2);
+                el.style.pointerEvents = 'none';
+                el.style.transition = 'transform linear, opacity linear';
+
+                const keyframes = [
+                    { transform: `translate3d(0, 0, 0) rotate(0deg)` },
+                    { transform: `translate3d(${Math.random() * 40 - 20}px, 100vh, 0) rotate(${Math.random() * 180 - 90}deg)` }
+                ];
+
+                const anim = el.animate(keyframes, {
+                    duration: duration * 1000,
+                    iterations: 1,
+                    easing: 'linear'
+                });
+
+                anim.onfinish = () => el.remove();
+
+                container.appendChild(el);
+            }
+
+            // Tạo hoa rơi nhẹ nhàng liên tục
+            setInterval(spawnFlower, 700);
+        })();
+    </script>
+</body>
+</html>
